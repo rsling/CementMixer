@@ -1,0 +1,50 @@
+# ── Python ──────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# ── Virtual envs ────────────────────────────────────────────────────
+.venv/
+venv/
+
+# ── uv ──────────────────────────────────────────────────────────────
+# Keep uv.lock TRACKED (it's your reproducibility artifact) — do NOT ignore it.
+# uv's cache, if it ever lands locally:
+.uv/
+
+# ── Tooling caches ──────────────────────────────────────────────────
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# ── Sphinx docs build output ────────────────────────────────────────
+docs/_build/
+
+# ── CementMixer data — the big stuff, never commit ───────────────────
+# The flat-by-type artifact dirs and the DB live here; gitignored wholesale.
+data/
+
+# If your layout ever puts these at the repo root instead of under data/,
+# uncomment as needed:
+# pdf/
+# tei/
+# md/
+# meta/
+# extr/
+# *.db
+# *.sqlite
+# *.sqlite3
+
+# ── Secrets / local config ──────────────────────────────────────────
+# OpenAlex API key, CrossRef mailto, etc. — keep these out of git.
+.env
+*.local.toml
+
+# ── OS / editor cruft ───────────────────────────────────────────────
+.DS_Store
+*.swp
+.idea/
+.vscode/
