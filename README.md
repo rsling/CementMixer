@@ -4,4 +4,6 @@ CEMENT MIXER is a set of tools to turn large corpora of research literature into
 
 CEMENT MIXER is based on a number of existing technologies/tools, such as GROBID, Ollama and free models (alternatively, frontier-model APIs), Qdrant, and many Python libraries.
 
-The official project anthem is Slim Gaillard's _Cement Mixer (Put-Ti, Put-Ti)_.
+The project is written with Claude Code but under tight human control.
+
+## The official project anthem is Slim Gaillard's _Cement Mixer (Put-Ti, Put-Ti)_.
