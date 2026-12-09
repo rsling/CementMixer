@@ -14,3 +14,16 @@ extensions = [
 napoleon_google_docstring = False   # NumPy style only (CONTRIBUTING.md)
 napoleon_numpy_docstring = True
 html_theme = "furo"
+
+# PDF handouts of the introduction, one per language (LaTeX builder):
+#   sphinx-build -b latex docs docs/_build/latex-en && make -C docs/_build/latex-en
+#   sphinx-build -b latex -D language=de docs docs/_build/latex-de && make -C docs/_build/latex-de
+# Each build writes both .tex files; use the English PDF from the first and the
+# German PDF from the second, so that each gets its own hyphenation and labels.
+latex_documents = [
+    # (start document, output file, title, author, document class, toctree only)
+    ("userguide/intro/index", "cementmixer-introduction.tex",
+     "CEMENT MIXER: An Introduction", "", "howto", True),
+    ("userguide/intro-de/index", "cementmixer-einfuehrung.tex",
+     "CEMENT MIXER: Eine Einführung", "", "howto", True),
+]
