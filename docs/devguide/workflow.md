@@ -33,10 +33,11 @@ None of this is a judgement on your skills. Review comments are about the code, 
 ```bash
 git clone git@github.com:rsling/CementMixer.git
 cd CementMixer
-python -m venv .venv
+uv sync --locked --all-extras
 source .venv/bin/activate
-pip install -e ".[dev,docs]"
 ```
+
+`uv sync` creates the virtual environment `.venv` and installs the package together with the development and documentation tools, in exactly the versions recorded in `uv.lock`. Install uv first if you do not have it (<https://docs.astral.sh/uv/>). Run `uv sync --locked --all-extras` again whenever `uv.lock` has changed on `main`.
 
 Then read, in this order: `README.md`, `ARCH.md` (at least sections 1 to 6 and the sections of your track), `docs/roadmap.md`, `CONTRIBUTING.md` and `CLAUDE.md`. `CLAUDE.md` is what every Claude session in this repository is told; you should know what your agent has been instructed to do.
 
@@ -82,11 +83,13 @@ Run the same checks that CI runs. This is faster than waiting for CI to tell you
 ```bash
 ruff format .
 ruff check .
-mypy src
+mypy
 lint-imports
-pytest
-sphinx-build -W docs docs/_build
+pytest -m "not integration"
+sphinx-build -W docs docs/_build/html
 ```
+
+The commands assume that the virtual environment is active. CI runs the same six, except that it uses `ruff format --check .`, which reports unformatted files instead of rewriting them.
 
 All of them must pass. If one fails, fix the cause. Do not silence it with `# noqa` or `# type: ignore` unless there is a real reason, and then write the reason next to it.
 
