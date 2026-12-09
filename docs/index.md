@@ -6,4 +6,5 @@
 userguide/index
 roadmap
 devguide/workflow
+devguide/glossary
 ```
