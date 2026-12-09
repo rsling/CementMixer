@@ -1,0 +1,21 @@
+# Paths that need approval by the maintainer (CONTRIBUTING.md, section 1).
+# The ruleset "Protect main" requires a review from the code owner for these.
+# The last matching pattern wins, so keep more specific patterns below general ones.
+
+# Rules and planning documents
+/ARCH.md                      @rsling
+/CLAUDE.md                    @rsling
+/CONTRIBUTING.md              @rsling
+/docs/roadmap.md              @rsling
+
+# Build, dependencies and CI (this file included)
+/pyproject.toml               @rsling
+/uv.lock                      @rsling
+/.github/                     @rsling
+
+# Shared modules
+/src/cementmixer/common/      @rsling
+/src/cementmixer/models/      @rsling
+
+# Database migrations: add their directory here once M1 has settled where they
+# live, unless it is inside one of the paths above.
