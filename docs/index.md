@@ -3,6 +3,7 @@
 ```{toctree}
 :maxdepth: 2
 
+userguide/index
 roadmap
 devguide/workflow
 ```
