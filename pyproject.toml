@@ -8,16 +8,15 @@ version = "0.1.0"
 description = "Corpus Engine for Mass Extraction and Normalization, Targeting Meta-analysis, Inference, X-checking, and Error Retrieval"
 readme = "README.md"
 requires-python = ">=3.12"
-license = { text = "2-Clause BSD" }
+license = "BSD-2-Clause"
 authors = [
-    { name = "Roland Schäfer",
-      email = "roland.schaefer@uni-jena.de" },
+    { name = "Roland Schäfer", email = "roland.schaefer@uni-jena.de" },
 ]
 
 dependencies = [
     "lxml",                # TEI parsing + tei_to_markdown/text
     "pydantic>=2",         # PaperExtraction schemas — v2 API
-    "pyyaml",              # journals.yaml, config
+    "pyyaml",              # project configuration
     "httpx",               # CrossRef / OpenAlex / Unpaywall calls
     "pikepdf",             # PDF remediation
     "ocrmypdf",            # OCR pass on legacy scans
@@ -35,7 +34,7 @@ dev = [
     "import-linter",   # enforces "stages don't import each other" — optional
 ]
 
-extract = ["ollama", "vllm"]    # For heavy data-extraction machines only 
+extract = ["ollama"]    # For heavy data-extraction machines only
 
 docs = [
     "sphinx",
@@ -45,10 +44,7 @@ docs = [
 ]
 
 [project.scripts]
-linglitter-grobid    = "linglitter.grobid.cli:main"
-linglitter-tei       = "linglitter.tei.cli:main"
-linglitter-extract   = "linglitter.extract.cli:main"
-linglitter-normalize = "linglitter.normalize.cli:main"
+cementmixer = "cementmixer.cli:main"    # cementmixer <stage> --project <dir>
 
 # ===========
 # TOOL CONFIG

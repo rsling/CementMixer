@@ -1,5 +1,5 @@
 common
 ======
 
-.. automodule:: CementMixer.common.paths
+.. automodule:: cementmixer.common.paths
    :members:
