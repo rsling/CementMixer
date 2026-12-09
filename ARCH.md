@@ -348,7 +348,7 @@ vLLM as the assumed local runtime: **[rejected]** as a default (no first-class s
 
 ## 11. Package structure
 
-Package `cementmixer`, sources under `src/`. Proposed top-level modules **[proposed]** — classes and functions inside each are designed module by module, in discussion, before implementation:
+Package `cementmixer`, sources under `src/`. Top-level modules **[decided]** — classes and functions inside each are designed module by module, in discussion, before implementation:
 
 | Module | Responsibility |
 |---|---|
