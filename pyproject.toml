@@ -31,10 +31,10 @@ dev = [
     "pytest",
     "ruff",            # linter + formatter (replaces flake8/black/isort)
     "mypy",            # type checker
-    "import-linter",   # enforces "stages don't import each other" — optional
+    "import-linter",   # enforces "stages don't import each other" (ARCH.md, section 11)
+    "types-PyYAML",    # type stubs for pyyaml
+    "lxml-stubs",      # type stubs for lxml
 ]
-
-extract = ["ollama"]    # For heavy data-extraction machines only
 
 docs = [
     "sphinx",
@@ -62,7 +62,13 @@ select = ["E", "W", "F", "I", "UP", "B"]
 [tool.mypy]
 python_version = "3.12"
 strict = true                  # tighten everything; loosen per-module if causes trouble
-ignore_missing_imports = true  # Don't typecheck third-party stubs you don't control
+# No global ignore_missing_imports: it hides typos in import names and turns
+# every untyped library into Any. If a dependency ships neither types nor stubs,
+# exempt that one package:
+#
+# [[tool.mypy.overrides]]
+# module = ["somepackage.*"]
+# ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
