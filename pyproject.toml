@@ -50,6 +50,9 @@ cementmixer = "cementmixer.cli:main"    # cementmixer <stage> --project <dir>
 # TOOL CONFIG
 # ===========
 
+[tool.hatch.build.targets.wheel]
+packages = ["src/cementmixer"]    # explicit: the distribution is named "CementMixer"
+
 [tool.ruff]
 line-length = 100
 target-version = "py312"
@@ -62,6 +65,7 @@ select = ["E", "W", "F", "I", "UP", "B"]
 [tool.mypy]
 python_version = "3.12"
 strict = true                  # tighten everything; loosen per-module if causes trouble
+files = ["src", "tests"]       # what a bare `mypy` checks
 # No global ignore_missing_imports: it hides typos in import names and turns
 # every untyped library into Any. If a dependency ships neither types nor stubs,
 # exempt that one package:
@@ -72,4 +76,26 @@ strict = true                  # tighten everything; loosen per-module if causes
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-ra"                # show a short summary of all non-passing tests
+# -ra: short summary of all non-passing tests; --strict-markers: a misspelled marker is an error;
+# --import-mode=importlib: test files in different directories may share a file name
+addopts = "-ra --strict-markers --import-mode=importlib"
+markers = [
+    "integration: runs on the demo project; nightly and before a milestone is closed (CONTRIBUTING.md, section 6)",
+]
+
+[tool.importlinter]
+root_package = "cementmixer"
+
+[[tool.importlinter.contracts]]
+# ARCH.md, section 11: stages import `common` and `models`, never each other.
+# A layer may import only from layers below it; "|" separates modules of one
+# layer that must not import each other.
+name = "cli > stages (independent of each other) > models > common"
+type = "layers"
+containers = ["cementmixer"]
+layers = [
+    "cli",
+    "acquire | remediate | parse | derive | metadata | extract | normalize | index | retrieve | validate",
+    "models",
+    "common",
+]

@@ -41,6 +41,7 @@ You do not need to know all of this before you start. Look things up when they c
 | **Virtual environment (`venv`)** | A private Python installation in the folder `.venv`. Libraries installed there do not interfere with other projects on your machine. |
 | **pip** | The standard program for installing Python libraries. |
 | **Editable install (`pip install -e`)** | Installs the package as a link to your working folder, so that changes to the code take effect without reinstalling. |
+| **uv** | The program this project uses instead of calling `pip` directly: it creates the virtual environment and installs exactly the versions in the lock file (`uv sync`). |
 | **Hatchling** | The build backend: the program that turns the source folder into an installable package. You rarely deal with it directly. |
 | **Package index (PyPI)** | The public server from which `pip` downloads libraries, and where CEMENT MIXER will be released. |
 | **Lock file** | A file listing the exact version of every installed library, so that everyone and CI use the same ones. |

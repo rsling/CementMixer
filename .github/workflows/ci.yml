@@ -1,0 +1,56 @@
+# The checks every pull request must pass (CONTRIBUTING.md, sections 2 and 5).
+# They are the same six commands as in docs/devguide/workflow.md, "Check locally".
+# Integration tests are not run here; they get a nightly workflow of their own.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A new push to the same branch cancels the run that is still in progress.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Checks (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # The declared minimum (pyproject.toml, requires-python) and the newest release.
+        python-version: ["3.12", "3.14"]
+    steps:
+      # Actions are pinned to a commit; the comment names the release it belongs to.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install the locked environment
+        run: uv sync --locked --all-extras
+
+      - name: ruff format
+        run: uv run ruff format --check .
+
+      - name: ruff check
+        run: uv run ruff check .
+
+      - name: mypy
+        run: uv run mypy
+
+      - name: import-linter
+        run: uv run lint-imports
+
+      - name: pytest
+        run: uv run pytest -m "not integration"
+
+      - name: Sphinx
+        run: uv run sphinx-build -W docs docs/_build/html

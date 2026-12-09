@@ -7,4 +7,5 @@ userguide/index
 roadmap
 devguide/workflow
 devguide/glossary
+tests/index
 ```
